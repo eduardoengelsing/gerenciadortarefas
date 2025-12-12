@@ -2,7 +2,7 @@
 
 #### Passos
 
-Crie uma pasta baixe o script do banco e o docker compose.
+Crie uma pasta, baixe o script do banco e o docker compose.
 
 1.  **📁 Acesse a Pasta do Projeto**
     ```bash
@@ -55,5 +55,6 @@ Crie uma pasta baixe o script do banco e o docker compose.
     ```
 
 ## 📄 Licença
+
 
 Este projeto está licenciado sob a Licença Apache 2.0. Consulte o arquivo [LICENSE.md](https://github.com/angelosilvanno/gerenciadortarefas/tree/main?tab=Apache-2.0-1-ov-file) para mais detalhes.
