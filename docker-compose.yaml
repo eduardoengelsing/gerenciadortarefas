@@ -1,0 +1,54 @@
+version: "3.9"
+
+services:
+
+  tarefas-db:
+    image: postgres:15
+    container_name: tarefas-db
+    restart: always
+    environment:
+      POSTGRES_DB: taskmanager
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin123
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - tarefas-network
+
+  tarefas-app:
+    image: a1709712/gerenciadortarefas-backend:latest
+    container_name: tarefas-app
+    restart: always
+    depends_on:
+      - tarefas-db
+    environment:
+      DB_HOST: tarefas-db
+      DB_PORT: 5432
+      DB_USER: admin
+      DB_PASSWORD: admin123
+      DB_NAME: taskmanager
+      JWT_SECRET: super_chave_mega_secreta
+    ports:
+      - "3000:3000"
+    networks:
+      - tarefas-network
+
+  tarefas-frontend:
+    image: a1709712/gerenciadortarefas-frontend:latest
+    container_name: tarefas-frontend
+    restart: always
+    depends_on:
+      - tarefas-app
+    ports:
+      - "8080:80"
+    networks:
+      - tarefas-network
+
+volumes:
+  db_data:
+
+networks:
+  tarefas-network:
+
